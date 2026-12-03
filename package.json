@@ -1,0 +1,89 @@
+{
+  "name": "@zeroentropy/litha-coffee-loader",
+  "version": "1.0.0",
+  "description": "Framework-free espresso modal loader for Litha Espresso: inline SVG + CSS, indeterminate and 0–100% modes, accessible, tiny. Custom element for Vue/Angular/Svelte, optional React wrapper.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/litha-coffee-loader.iife.js",
+  "jsdelivr": "./dist/litha-coffee-loader.iife.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./element": {
+      "types": "./dist/element.d.ts",
+      "default": "./dist/element.js"
+    },
+    "./element/define": {
+      "types": "./dist/element.d.ts",
+      "default": "./dist/element-define.js"
+    },
+    "./iife": "./dist/litha-coffee-loader.iife.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "./dist/element-define.js",
+    "./dist/litha-coffee-loader.iife.js"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "build:demo": "node build.mjs --demo",
+    "test": "npm run build && npm run test:unit && npm run test:browser",
+    "test:unit": "node --test test/unit/*.test.js",
+    "test:browser": "node --test --test-concurrency=1 test/browser/*.test.js",
+    "test:setup": "playwright install chromium",
+    "prepublishOnly": "npm test"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright": "^1.63.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "keywords": [
+    "loader",
+    "spinner",
+    "progress",
+    "modal",
+    "coffee",
+    "espresso",
+    "svg",
+    "vanilla-js",
+    "react",
+    "accessibility",
+    "nuit-de-l-info",
+    "litha-espresso",
+    "web-component",
+    "custom-element",
+    "vue",
+    "angular"
+  ],
+  "license": "MIT",
+  "author": "ZeroEntropy — Nuit de l'Info 2026",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

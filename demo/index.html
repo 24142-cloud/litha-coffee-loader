@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Litha Coffee Loading</title>
+<style>
+/* VOICE: a Litha coffee corner at Nuit de l'Info, warm, precise, a little playful
+   IDEA: the barista's bench: the machine brewing in front, its story and its numbers pinned beside it
+   PICTURE: the loader itself, brewing on load
+   COLOUR and TYPE: espresso band, warm paper, copper accent, walnut and sage details; system sans-serif (offline, same stack as the loader)
+   LAYOUT: hero, Litha story, performance + accessibility, code; test bench docked right (sheet on phones) */
+:root{color-scheme:light dark;--bg:light-dark(#f6f0e8,#14100d);--ink:light-dark(#22170f,#f2e9df);--muted:light-dark(#66574a,#b3a293);--line:light-dark(#e2d6c8,#2e251f);--panel:light-dark(#fffcf7,#1d1713);--accent:#c07a3e;--copper:light-dark(#9a5a2b,#e0a66d);--sage:light-dark(#4f7a45,#9fd08a);--pw:350px;--sheet:0px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI Variable Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;font-kerning:normal;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1040px}
+main{margin-right:calc(var(--pw) + 24px)}
+h1{margin:0;font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:750;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;margin:0 0 6px;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+.intro{margin:0 0 18px;color:var(--muted);max-width:62ch}
+.hero{background:#1f140d;color:#f6ece1;background-image:radial-gradient(110% 140% at 100% 0,#5d3720 0,transparent 55%),linear-gradient(90deg,#3a2418 0 10px,transparent 10px)}
+.kicker{margin:0 0 10px;color:#e3b27a;font-weight:700;font-size:14px}
+.slogan{margin:10px 0 0;font-size:clamp(18px,2.4vw,22px);font-weight:700;color:#f0c891}
+.lede{max-width:60ch;margin:12px 0 18px;font-size:17px;color:#e6d7c7}
+.install{display:inline-flex;align-items:center;gap:10px;max-width:100%;padding:8px 8px 8px 14px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.install code{color:#f6ece1}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 0;padding:0;list-style:none;color:#e6d7c7;font-size:14px}
+.facts b{color:#fff}
+.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:0;padding:0;list-style:none}
+.story li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding:14px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.story svg{width:34px;height:34px}
+.story b{display:block;font-size:15px;line-height:1.3}
+.story span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.story a{font-size:12.5px;color:var(--copper);font-weight:700}
+.note{color:var(--muted);font-size:13.5px;margin:12px 0 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card h3{margin:0 0 10px;font-size:16px}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+.metrics div{padding:10px 12px;border-radius:12px;background:light-dark(#f4ece1,#251d17)}
+.metrics dt{font-size:12.5px;color:var(--muted);font-weight:600}
+.metrics dd{margin:2px 0 0;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.metrics dd small{font-size:13px;font-weight:600;color:var(--muted)}
+.checks{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14.5px}
+.checks li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px}
+.checks li::before{content:"";width:12px;height:12px;margin-top:5px;border-radius:50%;background:var(--sage)}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;background:light-dark(#e9f1e4,#22301e);color:var(--sage);font-weight:800;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.card-head h3{margin:0}
+pre{overflow-x:auto;margin:0;padding:14px;background:#1f140d;color:#f3e6d8;border-radius:12px;font-size:13px;line-height:1.5}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+button{font:inherit;cursor:pointer}
+.copy{min-height:34px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:transparent;color:inherit;font-size:13px;font-weight:700}
+.install .copy{border-color:rgba(255,255,255,.22)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+footer{color:var(--muted);font-size:13.5px}
+footer a{color:var(--copper)}
+
+/* test bench */
+.panel{position:fixed;z-index:2147483001;top:12px;right:12px;bottom:12px;width:var(--pw);display:flex;flex-direction:column;border-radius:20px;background:rgba(26,17,12,.97);color:#f4eadf;box-shadow:0 20px 50px -12px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.06);font-size:14px;line-height:1.4;overflow:hidden}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px 12px;border-bottom:1px solid rgba(255,255,255,.08)}
+.panel h2{font-size:16px;margin:0;color:#fff;letter-spacing:-.01em}
+.pbody{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 18px 18px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}
+.pbody::-webkit-scrollbar{width:8px}.pbody::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:8px;border:2px solid transparent;background-clip:padding-box}
+.sec{display:grid;gap:9px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.more>.sec:last-child{border-bottom:0;padding-bottom:4px}
+.lbl{margin:0;font-size:12px;font-weight:700;color:#d4c3b2;letter-spacing:.01em}
+.hint{font-weight:600;color:#9f8c7a;margin-left:4px}
+.sublbl{font-size:12.5px;color:#bfae9d;font-weight:600;width:64px;flex:none}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row.three .btn{flex:1 1 0;padding:0 6px;font-size:13px}
+.btn{min-height:42px;padding:0 12px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#f4eadf;font-weight:700;flex:1 1 auto;white-space:nowrap}
+.btn:hover{background:rgba(255,255,255,.11)}
+.btn.primary{background:var(--accent);border-color:transparent;color:#1c130d}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.small{flex:0 0 auto;min-height:36px;font-size:13px}
+.btn[aria-pressed=true]{background:#f4eadf;color:#1c130d}
+.field{display:grid;gap:4px}
+.seg{display:flex;padding:3px;border-radius:12px;background:rgba(255,255,255,.07)}
+.seg button{flex:1;min-height:36px;border:0;border-radius:9px;background:transparent;color:#d9c9b9;font-weight:700;font-size:13px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:#f4eadf;color:#1c130d}
+.range-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.range-top b{color:#fff;font-variant-numeric:tabular-nums;font-size:13px}
+input[type=range]{width:100%;height:28px;accent-color:var(--accent);margin:0}
+.sound{align-items:center;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chk{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 11px 0 9px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);cursor:pointer;font-size:13px;font-weight:600;white-space:nowrap}
+.chk:has(input:checked){background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22)}
+.chk input{width:16px;height:16px;margin:0;accent-color:var(--accent)}
+.chk:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.txt{width:100%;min-height:40px;font:inherit;font-size:16px;padding:6px 11px;border:1px solid rgba(255,255,255,.16);border-radius:10px;background:rgba(255,255,255,.05);color:#f4eadf}
+.txt::placeholder{color:#9f8c7a}
+.swrow{display:flex;align-items:center;gap:10px}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid transparent;padding:0;box-shadow:inset 0 0 0 2px rgba(0,0,0,.18)}
+.sw[aria-pressed=true]{border-color:#fff;box-shadow:inset 0 0 0 2px rgba(0,0,0,.18),0 0 0 2px rgba(26,17,12,.97)}
+.state{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0}
+.state div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:6px 10px;border-radius:9px;background:rgba(255,255,255,.05)}
+.state .wide{grid-column:1/-1}
+.state dt{font-size:12px;color:#bfae9d;font-weight:600}
+.state dd{margin:0;font-size:12.5px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere}
+.state dd.on{color:#9fe0a6}
+.sheet-toggle{display:none;color:#f4eadf;border-color:rgba(255,255,255,.22)}
+.lcl-overlay.demo-ov{padding-right:calc(var(--pw) + 36px)}
+
+@media(max-width:900px){
+  main{margin-right:0;padding-bottom:calc(var(--sheet) + 16px)}
+  .panel{top:auto;left:8px;right:8px;bottom:8px;width:auto;max-height:min(70dvh,600px)}
+  .phead{padding:10px 14px}.pbody{padding:0 14px 12px}
+  .panel:not(.open) .pbody>.sec{border-bottom:0;padding-bottom:2px}
+  .panel:not(.open) .more{display:none}
+  .sheet-toggle{display:inline-flex;align-items:center}
+  .lcl-overlay.demo-ov{padding-right:16px;padding-bottom:calc(var(--sheet) + 20px)}
+  .lcl-overlay.demo-ov .lcl-card{max-height:calc(100dvh - var(--sheet) - 40px)}
+}
+@media(max-width:600px){.metrics dd{font-size:19px}}
+</style>
+</head>
+<body>
+<main>
+  <header class="band hero">
+    <div class="wrap">
+      <p class="kicker">Nuit de l'Info 2026 · Défi Litha Espresso Chartres</p>
+      <h1>Litha Coffee Loading</h1>
+      <p class="slogan">« Faites couler le café, pas les performances ! »</p>
+      <p class="lede">Un loader modal en JavaScript pur : une machine Litha prépare votre café pendant que l'application travaille. Préchauffe, pré-infusion, extraction, dernières gouttes, puis la tasse est servie. Mode indéterminé ou progression 0–100 %, trois boissons, accessible. Ce site n'utilise aucun framework.</p>
+      <div class="install"><code id="install">npm i @zeroentropy/litha-coffee-loader</code><button class="copy" data-copy="install" type="button">Copier</button></div>
+      <ul class="facts"><li><b data-gz>17,4 Ko</b> gzip, tout compris</li><li><b>0</b> dépendance</li><li><b>SVG + CSS</b>, aucune image</li><li>Web Component · React</li></ul>
+    </div>
+  </header>
+
+  <section class="band" aria-labelledby="story-h">
+    <div class="wrap">
+      <h2 id="story-h">Le café Litha, raconté pendant le chargement</h2>
+      <p class="intro">Les messages qui défilent sous la machine reprennent des informations publiées par Litha Espresso ou relayées par la presse. Chaque fait renvoie à sa source ; les engagements de la marque sont indiqués « selon Litha ».</p>
+      <ul class="story">
+        <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#f1e3d1"/><path d="M11 24c0-7 4-12 13-13c-1 9-6 13-13 13z" fill="#6f9a5f"/><path d="M12 23l8-8" stroke="#2a2522" stroke-width="1.2" stroke-linecap="round"/></svg><div><b>Torréfaction lente et artisanale</b><span>15 à 20 minutes par fournée, à basse température.</span><a href="https://www.toute-la-franchise.com/news-litha-espresso-l-art-de-la-torrefaction-artisanale-au-service-de-l-excellence">Source</a></div></li>
+        <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#f1e3d1"/><path d="M12 25h10M13 25c-2-4 1-7 4-11c3 4 6 7 4 11" fill="#e0913f"/><circle cx="14" cy="27" r="1.4" fill="#8a5a33"/><circle cx="18" cy="27.5" r="1.4" fill="#8a5a33"/><circle cx="22" cy="27" r="1.4" fill="#8a5a33"/></svg><div><b>Torréfacteur à granulés de bois</b><span>Plus de 70 % de CO₂ en moins à la torréfaction, selon Litha.</span><a href="https://www.litha-espresso.fr/">Source : litha-espresso.fr</a></div></li>
+        <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#f1e3d1"/><path d="M8 23h18l-3 4H11z" fill="#3b2a1f"/><path d="M17.5 8l7 13h-7zM16.5 10l-5 11h5z" fill="#c07a3e"/></svg><div><b>Café de Colombie à la voile</b><span>Premiers grains livrés par voilier-cargo en septembre 2025.</span><a href="https://www.lejournaldesentreprises.com/article/litha-espresso-developpe-ses-ventes-de-cafe-livre-par-voilier-et-chauffe-aux-pellets-2130005">Source</a></div></li>
+        <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#f1e3d1"/><circle cx="17" cy="15" r="6" fill="none" stroke="#c07a3e" stroke-width="2.2"/><path d="M13 20l-2 7 6-3 6 3-2-7" fill="#3b2a1f"/></svg><div><b>Assemblages signés MOF</b><span>Co-créés avec Vincent Ballot, Meilleur Ouvrier de France torréfacteur.</span><a href="https://www.litha-espresso.fr/">Source : litha-espresso.fr</a></div></li>
+        <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#f1e3d1"/><path d="M9 19c3-3 6-3 8 0c2-3 5-3 8 0l-8 8z" fill="#6f9a5f"/><path d="M17 8v8M13 12h8" stroke="#3b2a1f" stroke-width="2" stroke-linecap="round"/></svg><div><b>Producteurs mieux rémunérés</b><span>Au-dessus des prix du marché et en direct trade avec des fermes, selon Litha.</span><a href="https://www.toute-la-franchise.com/news-561156-litha-espresso-devoile-trois-nouveaux-cafes-d-exception-savoureux-et-eco-responsables.html">Source</a></div></li>
+        <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#f1e3d1"/><path d="M11 12h12l-1.5 14h-9z" fill="#c9a77f"/><path d="M14 18l2 2 4-4" stroke="#3b2a1f" stroke-width="2" fill="none" stroke-linecap="round"/></svg><div><b>Emballages recyclables ou compostables</b><span>Dosettes, sachets de thé et packagings, selon Litha.</span><a href="https://www.toute-la-franchise.com/news-litha-espresso-reponse-concrete-aux-enjeux-rse-des-entreprises">Source</a></div></li>
+        <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#f1e3d1"/><path d="M17 7c-4 0-7 3-7 7c0 6 7 13 7 13s7-7 7-13c0-4-3-7-7-7z" fill="#c07a3e"/><circle cx="17" cy="14" r="3" fill="#f1e3d1"/></svg><div><b>Un concessionnaire local, à Chartres aussi</b><span>Proximité et maintenance orientée prévention des machines.</span><a href="https://www.observatoiredelafranchise.fr/indiscretions-actualite/LITHA-ESPRESSO-litha-espresso-limiter-les-couts-caches-du-cafe-en-entreprise-82237.htm">Source</a></div></li>
+      </ul>
+      <p class="note">Palette cuivre, noyer et sauge inspirée de l'univers Litha ; les couleurs officielles se règlent avec l'option <code>colors</code>.</p>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0" aria-labelledby="perf-h">
+    <div class="wrap two">
+      <div class="card">
+        <h2 id="perf-h">Pas les performances</h2>
+        <p class="intro" style="margin-bottom:12px">Mesuré en direct sur cette page. En mode indéterminé, l'animation est entièrement en CSS : le JavaScript ne travaille pas à chaque image.</p>
+        <dl class="metrics">
+          <div><dt>Poids (gzip)</dt><dd><span data-gz>17,4 Ko</span> <small>tout compris</small></dd></div>
+          <div><dt>Mises à jour DOM</dt><dd id="mRender">0 <small>/ s</small></dd></div>
+          <div><dt>Images par seconde</dt><dd id="mFps">–</dd></div>
+          <div><dt>Nœuds DOM du loader</dt><dd id="mDom">0</dd></div>
+          <div><dt>Tâches longues</dt><dd id="mLong">0</dd></div>
+          <div><dt>Après stop()</dt><dd id="mAfter">–</dd></div>
+        </dl>
+      </div>
+      <div class="card">
+        <h2>Accessible par défaut</h2>
+        <p class="intro" style="margin-bottom:12px">Animations réduites sur ce navigateur : <span class="pill" id="rmState">non</span></p>
+        <ul class="checks">
+          <li>Boîte de dialogue annoncée, focus déplacé puis restitué, Tab reste dans la fenêtre.</li>
+          <li>Échap et clic hors du cadre ferment seulement quand le café est prêt.</li>
+          <li>Progression lue par les lecteurs d'écran ; chaque étape est annoncée.</li>
+          <li>Couleurs d'accent corrigées pour un contraste WCAG (essayez « Crème »).</li>
+          <li><code>prefers-reduced-motion</code> respecté en direct ; option <code>motion: "reduce"</code> pour forcer.</li>
+          <li>Son désactivé par défaut, jamais nécessaire pour comprendre l'état.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap cards">
+      <div class="card">
+        <div class="card-head"><h3>JavaScript (ESM)</h3><button class="copy" data-copy="c1" type="button">Copier</button></div>
+<pre><code id="c1">import { createCoffeeLoader } from "@zeroentropy/litha-coffee-loader";
+
+const loader = createCoffeeLoader({ drink: "espresso" });
+
+loader.start();            // indéterminé
+loader.setProgress(42);    // passe en 0–100 %
+loader.complete();         // café prêt
+await loader.track(fetch("/api/data"));</code></pre>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Vue / Angular (Web Component)</h3><button class="copy" data-copy="c4" type="button">Copier</button></div>
+<pre><code id="c4">import "@zeroentropy/litha-coffee-loader/element/define";
+
+&lt;!-- Vue --&gt;
+&lt;litha-coffee-loader :open="loading" :progress="pct"
+  tone="fun" @litha-close="loading = false" /&gt;
+
+&lt;!-- Angular (CUSTOM_ELEMENTS_SCHEMA) --&gt;
+&lt;litha-coffee-loader [open]="loading" [progress]="pct"
+  (litha-close)="loading = false"&gt;&lt;/litha-coffee-loader&gt;</code></pre>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>React (optionnel)</h3><button class="copy" data-copy="c3" type="button">Copier</button></div>
+<pre><code id="c3">import { LithaCoffeeLoader } from "@zeroentropy/litha-coffee-loader/react";
+
+&lt;LithaCoffeeLoader
+  isOpen={loading}
+  progress={pct}          // omis = indéterminé
+  drink="cappuccino"
+  sound={{ volume: 0.2 }} // désactivé par défaut
+  onClose={() =&gt; setLoading(false)}
+/&gt;</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <footer class="band" style="padding-top:0"><div class="wrap">Projet ZeroEntropy pour la Nuit de l'Info 2026. Litha Espresso est une marque de son propriétaire ; faits issus de <a href="https://www.litha-espresso.fr/">litha-espresso.fr</a> et de la presse citée ci-dessus.</div></footer>
+</main>
+
+<aside class="panel" id="panel" aria-label="Banc d'essai">
+  <div class="phead"><h2>Banc d'essai</h2><button class="copy sheet-toggle" id="sheetToggle" type="button" aria-expanded="false" aria-controls="panel">Réglages</button></div>
+  <div class="pbody">
+  <section class="sec" aria-labelledby="s-mode">
+    <h3 class="lbl" id="s-mode">Mode</h3>
+    <div class="row">
+      <button class="btn primary" id="bIndet" type="button">Indéterminé</button>
+      <button class="btn primary" id="bProg" type="button">0 → 100 %</button>
+    </div>
+    <div class="row three">
+      <button class="btn" id="bTrack" type="button">track(5 s)</button>
+      <button class="btn" id="bDone" type="button">complete()</button>
+      <button class="btn" id="bStop" type="button">stop()</button>
+    </div>
+    <label class="field">
+      <span class="range-top"><span class="lbl">setProgress()</span><b id="pVal">48 %</b></span>
+      <input id="range" type="range" min="0" max="100" value="48">
+    </label>
+  </section>
+  <div class="more">
+  <section class="sec" aria-labelledby="s-drink">
+    <h3 class="lbl" id="s-drink">Boisson</h3>
+    <div class="seg" id="drink"><button type="button" data-v="espresso" aria-pressed="true">Espresso</button><button type="button" data-v="lungo" aria-pressed="false">Café long</button><button type="button" data-v="cappuccino" aria-pressed="false">Cappuccino</button></div>
+  </section>
+  <section class="sec" aria-labelledby="s-sound">
+    <h3 class="lbl" id="s-sound">Son <span class="hint">désactivé par défaut</span></h3>
+    <div class="row sound">
+      <label class="chk"><input type="checkbox" id="snd"> Activer le son</label>
+      <button class="btn small" id="mute" type="button" aria-pressed="false">Muet</button>
+    </div>
+    <label class="field">
+      <span class="range-top"><span class="lbl">Volume</span><b id="volVal">20 %</b></span>
+      <input id="vol" type="range" min="0" max="100" value="20">
+    </label>
+  </section>
+  <section class="sec" aria-labelledby="s-fx">
+    <h3 class="lbl" id="s-fx">Effets et accessibilité</h3>
+    <div class="chips">
+      <label class="chk"><input type="checkbox" data-opt="lighting" checked> Éclairage</label>
+      <label class="chk"><input type="checkbox" data-opt="steam" checked> Vapeur</label>
+      <label class="chk"><input type="checkbox" data-opt="crema" checked> Crème</label>
+      <label class="chk"><input type="checkbox" data-opt="grains" checked> Grains volants</label>
+      <label class="chk"><input type="checkbox" data-opt="beans" checked> Grains posés</label>
+      <label class="chk"><input type="checkbox" data-opt="tips" checked> Messages</label>
+      <label class="chk"><input type="checkbox" id="auto"> Fermeture 3 s</label>
+      <label class="chk wide"><input type="checkbox" id="rm"> Mouvement réduit (forcer)</label>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="s-copy">
+    <h3 class="lbl" id="s-copy">Messages</h3>
+    <div class="seg" id="tone"><button type="button" data-v="classic" aria-pressed="true">Litha</button><button type="button" data-v="fun" aria-pressed="false">Fun (dev)</button></div>
+    <div class="seg" id="lang"><button type="button" data-v="fr" aria-pressed="true">Français</button><button type="button" data-v="en" aria-pressed="false">English</button></div>
+    <label class="field"><span class="lbl">Message de chargement perso</span><input class="txt" id="msg" type="text" maxlength="80" placeholder="Ex. : Votre ristretto arrive…"></label>
+  </section>
+  <section class="sec" aria-labelledby="s-col">
+    <h3 class="lbl" id="s-col">Couleurs</h3>
+    <div class="swrow"><span class="sublbl">Accent</span><div class="row" id="accents"></div></div>
+    <div class="swrow"><span class="sublbl">Machine</span><div class="row" id="bodies"></div></div>
+  </section>
+  <section class="sec" aria-labelledby="s-state">
+    <h3 class="lbl" id="s-state">État en direct</h3>
+    <dl class="state" id="state">
+      <div><dt>Ouvert</dt><dd data-k="open"></dd></div><div><dt>Mode</dt><dd data-k="mode"></dd></div>
+      <div><dt>Phase</dt><dd data-k="phase"></dd></div><div><dt>Progression</dt><dd data-k="progress"></dd></div>
+      <div><dt>Prêt</dt><dd data-k="ready"></dd></div><div><dt>Boisson</dt><dd data-k="drink"></dd></div>
+      <div class="wide"><dt>Son</dt><dd data-k="sound"></dd></div>
+    </dl>
+  </section>
+  </div>
+  </div>
+</aside>
+
+<script src="../dist/litha-coffee-loader.iife.js"></script>
+<script>
+{
+  const { createCoffeeLoader } = window.LithaCoffeeLoader;
+  const $ = (s) => document.querySelector(s);
+  const root = document.documentElement;
+  const ACCENTS = [["Cuivre", "#c07a3e"], ["Sauge", "#6f9a5f"], ["Cerise", "#c2414b"], ["Crème (contraste corrigé)", "#f3d98b"]];
+  const themeOf = () => (root.dataset.theme === "light" || root.dataset.theme === "dark" ? root.dataset.theme : "auto");
+
+  const loader = createCoffeeLoader({ className: "demo-ov", theme: themeOf(), beans: true });
+
+  // count the DOM changes the loader makes (attributes, text, nodes) per second: public, no private API
+  let renders = 0;
+  const inLoader = (n) => (n.nodeType === 1 ? n : n.parentElement)?.closest(".lcl-overlay");
+  new MutationObserver((list) => { renders += list.filter((m) => inLoader(m.target)).length; })
+    .observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true });
+
+  let raf = 0;
+  const stopSim = () => cancelAnimationFrame(raf);
+  const showState = () => {
+    const s = loader.state;
+    const v = { open: s.open ? "oui" : "non", mode: s.mode === "progress" ? "0–100 %" : "indéterminé", phase: s.phase, progress: `${Math.round(s.progress)} %`, ready: s.ready ? "oui" : "non", drink: s.drink, sound: s.soundPlaying ? "joue" + (s.muted ? " (muet)" : "") : s.muted ? "coupé" : "silencieux" };
+    $("#state").querySelectorAll("dd").forEach((d) => { d.textContent = v[d.dataset.k]; d.classList.toggle("on", (d.dataset.k === "ready" && s.ready) || (d.dataset.k === "open" && s.open)); });
+    $("#pVal").textContent = `${Math.round(s.progress)} %`;
+    if (document.activeElement !== $("#range")) $("#range").value = Math.round(s.progress);
+  };
+  ["open", "ready", "close", "progress"].forEach((e) => loader.on(e, showState));
+
+  $("#bIndet").onclick = () => { stopSim(); loader.start(); };
+  $("#bTrack").onclick = () => { stopSim(); loader.track(new Promise((r) => setTimeout(r, 5000))); };
+  $("#bDone").onclick = () => { stopSim(); loader.complete(); };
+  $("#bStop").onclick = () => {
+    stopSim(); loader.stop();
+    setTimeout(() => ($("#mAfter").textContent = `${document.querySelectorAll(".lcl-overlay").length} nœud`), 400);
+  };
+  $("#bProg").onclick = () => {
+    stopSim();
+    loader.start({ progress: 0 });
+    const t0 = performance.now();
+    const tick = (t) => {
+      const e = t - t0;
+      const p = e < 1500 ? (e / 1500) * 10 : Math.min(100, 10 + 90 * (1 - (1 - Math.min(1, (e - 1500) / 7500)) ** 1.4));
+      loader.setProgress(p);
+      if (p < 100) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+  };
+  $("#range").oninput = (e) => { stopSim(); if (!loader.isOpen) loader.open(); loader.setProgress(+e.target.value); };
+
+  const seg = (id, key) => $(id).addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    $(id).querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    loader.update({ [key]: b.dataset.v });
+  });
+  seg("#drink", "drink"); seg("#lang", "locale"); seg("#tone", "tone");
+  document.querySelectorAll("[data-opt]").forEach((c) => (c.onchange = () => loader.update({ [c.dataset.opt]: c.checked })));
+  $("#auto").onchange = (e) => loader.update({ autoCloseDelay: e.target.checked ? 3000 : 0 });
+  $("#rm").onchange = (e) => loader.update({ motion: e.target.checked ? "reduce" : "auto" });
+
+  // sound: off by default; enabling happens on a click, which also unlocks Web Audio
+  const vol = () => +$("#vol").value / 100;
+  const applySound = () => { loader.update({ sound: $("#snd").checked ? { volume: Math.max(0.01, vol()) } : false }); showState(); };
+  $("#snd").onchange = applySound;
+  $("#vol").oninput = () => { $("#volVal").textContent = `${$("#vol").value} %`; applySound(); };
+  $("#mute").onclick = () => {
+    const m = $("#mute").getAttribute("aria-pressed") !== "true";
+    $("#mute").setAttribute("aria-pressed", String(m));
+    $("#mute").textContent = m ? "Son coupé" : "Muet";
+    loader.setMuted(m);
+    showState();
+  };
+
+  ACCENTS.forEach(([name, c], i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "sw"; b.style.background = c; b.title = name;
+    b.setAttribute("aria-label", name); b.setAttribute("aria-pressed", String(i === 0));
+    b.onclick = () => {
+      $("#accents").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      root.style.setProperty("--accent", c);
+      loader.update({ accentColor: c });
+    };
+    $("#accents").appendChild(b);
+  });
+
+  // machine body / trim: the `colors` option
+  const BODIES = [["Noir Litha", null], ["Crème", { machine: "#e9dcc8", trim: "#b8743f" }], ["Sauge", { machine: "#3f5a46", trim: "#c9a46a" }], ["Bordeaux", { machine: "#5a1f24", trim: "#d4a25e" }]];
+  BODIES.forEach(([name, colors], i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "sw"; b.style.background = colors ? colors.machine : "#2a2421"; b.title = name;
+    b.setAttribute("aria-label", name); b.setAttribute("aria-pressed", String(i === 0));
+    b.onclick = () => {
+      $("#bodies").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      loader.update({ colors });
+    };
+    $("#bodies").appendChild(b);
+  });
+
+  // custom loading message: the `messages` option (set as text, never as HTML)
+  $("#msg").oninput = (e) => {
+    const t = e.target.value.trim();
+    loader.update({ messages: t ? { indeterminate: t, brewing: t } : null });
+  };
+
+  new MutationObserver(() => loader.update({ theme: themeOf() })).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+
+  document.querySelectorAll("[data-copy]").forEach((b) => (b.onclick = () => {
+    navigator.clipboard?.writeText($("#" + b.dataset.copy).textContent).then(() => {
+      const t = b.textContent; b.textContent = "Copié"; setTimeout(() => (b.textContent = t), 1400);
+    }, () => {});
+  }));
+
+  // live performance + accessibility readouts
+  const rmq = matchMedia("(prefers-reduced-motion: reduce)");
+  const showRm = () => ($("#rmState").textContent = rmq.matches ? "oui" : "non");
+  rmq.addEventListener?.("change", showRm); showRm();
+  let frames = 0, longTasks = 0;
+  try { new PerformanceObserver((l) => { longTasks += l.getEntries().length; }).observe({ type: "longtask", buffered: true }); } catch {}
+  const count = () => { frames++; requestAnimationFrame(count); };
+  requestAnimationFrame(count);
+  setInterval(() => {
+    $("#mFps").textContent = frames; frames = 0;
+    $("#mRender").innerHTML = `${renders} <small>/ s</small>`; renders = 0;
+    $("#mDom").textContent = document.querySelectorAll(".lcl-overlay *").length;
+    $("#mLong").textContent = longTasks;
+    showState();
+  }, 1000);
+
+  // phone: collapsible sheet, and keep the modal above it
+  $("#sheetToggle").onclick = () => {
+    const open = $("#panel").classList.toggle("open");
+    $("#sheetToggle").setAttribute("aria-expanded", String(open));
+  };
+  const fit = () => root.style.setProperty("--sheet", matchMedia("(max-width:900px)").matches ? `${$("#panel").offsetHeight}px` : "0px");
+  new ResizeObserver(fit).observe($("#panel")); addEventListener("resize", fit); fit();
+
+  loader.start({ progress: 48 });
+  showState();
+}
+</script>
+</body>
+</html>
