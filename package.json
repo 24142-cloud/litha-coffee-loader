@@ -1,5 +1,5 @@
 {
-  "name": "@zeroentropy/litha-coffee-loader",
+  "name": "@aminetoubella/litha-coffee-loader",
   "version": "1.0.0",
   "description": "Framework-free espresso modal loader for Litha Espresso: inline SVG + CSS, indeterminate and 0–100% modes, accessible, tiny. Custom element for Vue/Angular/Svelte, optional React wrapper.",
   "type": "module",
