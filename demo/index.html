@@ -126,7 +126,7 @@ input[type=range]{width:100%;height:28px;accent-color:var(--accent);margin:0}
       <h1>Litha Coffee Loading</h1>
       <p class="slogan">« Faites couler le café, pas les performances ! »</p>
       <p class="lede">Un loader modal en JavaScript pur : une machine Litha prépare votre café pendant que l'application travaille. Préchauffe, pré-infusion, extraction, dernières gouttes, puis la tasse est servie. Mode indéterminé ou progression 0–100 %, trois boissons, accessible. Ce site n'utilise aucun framework.</p>
-      <div class="install"><code id="install">npm i @zeroentropy/litha-coffee-loader</code><button class="copy" data-copy="install" type="button">Copier</button></div>
+      <div class="install"><code id="install">npm i @aminetoubella/litha-coffee-loader</code><button class="copy" data-copy="install" type="button">Copier</button></div>
       <ul class="facts"><li><b data-gz>17,4 Ko</b> gzip, tout compris</li><li><b>0</b> dépendance</li><li><b>SVG + CSS</b>, aucune image</li><li>Web Component · React</li></ul>
     </div>
   </header>
@@ -181,7 +181,7 @@ input[type=range]{width:100%;height:28px;accent-color:var(--accent);margin:0}
     <div class="wrap cards">
       <div class="card">
         <div class="card-head"><h3>JavaScript (ESM)</h3><button class="copy" data-copy="c1" type="button">Copier</button></div>
-<pre><code id="c1">import { createCoffeeLoader } from "@zeroentropy/litha-coffee-loader";
+<pre><code id="c1">import { createCoffeeLoader } from "@aminetoubella/litha-coffee-loader";
 
 const loader = createCoffeeLoader({ drink: "espresso" });
 
@@ -192,7 +192,7 @@ await loader.track(fetch("/api/data"));</code></pre>
       </div>
       <div class="card">
         <div class="card-head"><h3>Vue / Angular (Web Component)</h3><button class="copy" data-copy="c4" type="button">Copier</button></div>
-<pre><code id="c4">import "@zeroentropy/litha-coffee-loader/element/define";
+<pre><code id="c4">import "@aminetoubella/litha-coffee-loader/element/define";
 
 &lt;!-- Vue --&gt;
 &lt;litha-coffee-loader :open="loading" :progress="pct"
@@ -204,7 +204,7 @@ await loader.track(fetch("/api/data"));</code></pre>
       </div>
       <div class="card">
         <div class="card-head"><h3>React (optionnel)</h3><button class="copy" data-copy="c3" type="button">Copier</button></div>
-<pre><code id="c3">import { LithaCoffeeLoader } from "@zeroentropy/litha-coffee-loader/react";
+<pre><code id="c3">import { LithaCoffeeLoader } from "@aminetoubella/litha-coffee-loader/react";
 
 &lt;LithaCoffeeLoader
   isOpen={loading}
