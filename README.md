@@ -5,6 +5,8 @@
 A **framework-free** modal loader: a Litha espresso machine brews your coffee while your app works.
 Pure JavaScript + inline SVG + CSS. No dependencies, no images, no animation library.
 
+**Live demo:** [litha-coffee-loader-three.vercel.app](https://litha-coffee-loader-three.vercel.app) · **npm:** [@aminetoubella/litha-coffee-loader](https://www.npmjs.com/package/@aminetoubella/litha-coffee-loader) · **GitHub:** [24142-cloud/litha-coffee-loader](https://github.com/24142-cloud/litha-coffee-loader)
+
 **The machine:** walnut side panels, a cup-warmer rail with demitasse cups, a control panel with a two-line display and a brass pressure gauge, three stage lamps (Préchauffe · Extraction · Prêt), a copper LITHA badge, a steam wand, an LED cup light, a double spout and a tapered double-wall glass (visible ~4 px wall, thick base, inner-wall and base highlights, a leaf + drink-name mark on the front that is uncovered from the bottom as the coffee rises). The base carries a leaf and a sailboat, a nod to Litha's roasting and sail-cargo story.
 
 **The portafilter moves with the brew:** it swings up and locks in when the loader opens (or when you switch drink), trembles very slightly under pressure while coffee pours, and settles with a small bounce when the coffee is ready. Under reduced motion it stays still.
@@ -26,28 +28,47 @@ Pure JavaScript + inline SVG + CSS. No dependencies, no images, no animation lib
 - **Light**: 17.2 KB gzipped for the core, 18.6 KB (budget 19 KB) for the all-in-one `<script>` build (core + custom element). React wrapper: +0.6 KB. In indeterminate mode the animation is pure CSS: 0 JavaScript renders per second
 - **Tested**: 51 unit tests + 41 browser tests (Chromium via Playwright), `npm test`
 
-**Live demo:** `demo/index.html` locally, or `demo-dist/index.html` (one self-contained file) once deployed; see [Demo page](#demo-page).
+**Live demo:** <https://litha-coffee-loader-three.vercel.app>. Locally: `demo/index.html` (after `npm run build`) or the self-contained `demo-dist/index.html`; see [Demo page](#demo-page).
 
-> **Status:** not yet published on npm. Until `npm publish` is run (see [Publishing checklist](#publishing-checklist)), the `npm i` and CDN snippets below will not resolve: build from source (`npm run build`) and use `dist/`.
+## Nuit de l'Info 2026: Litha Coffee Loading checklist
+
+Every expectation of the challenge, and where it is covered:
+
+| Expected | How | Docs |
+| --- | --- | --- |
+| Installable, framework-independent package | `npm install @aminetoubella/litha-coffee-loader`, or one `<script>` tag from jsDelivr. Vanilla core with no dependencies, a `<litha-coffee-loader>` custom element for Vue, Angular and Svelte, an optional React wrapper | [Install](#install) |
+| Start and stop from JavaScript | `loader.start()`, `loader.stop()` (abort), `loader.complete()` (ready state), `loader.close()` | [API](#api) |
+| Indeterminate mode | `loader.start()` with no argument: endless "pour, serve, pour the next" loop, pure CSS | [Quick start](#quick-start-vanilla-js) |
+| 0–100 % progress | `loader.start({ progress: 0 })`, then `loader.setProgress(n)`; ready at 100 | [API](#api) |
+| Drinks | `drink: "espresso"`, `"lungo"` (café long) or `"cappuccino"` | [Options](#options) |
+| Colours | `accentColor`, `colors: { machine, trim, bg, ink, muted }`, CSS custom properties; WCAG contrast is kept automatically | [Theming](#theming-with-css-custom-properties) |
+| Custom messages | `messages: { ready: "…", tips: ["…"] }` with a `{drink}` placeholder; French and English built in | [Options](#options) |
+| Humorous tone | `tone: "fun"` (coffee × developer jokes), opt-in | [Options](#options) |
+| Optional sound | `sound: true` (off by default), `volume`, `muted`, `setMuted()` | [Options](#options) |
+| Visual extras | steam, crema, coffee beans, flying beans, lighting | [Options](#options) |
+| Accessibility | dialog semantics, focus management, live announcements, `prefers-reduced-motion` followed live (`motion: "reduce"` forces it) | [Accessibility](#accessibility) |
+| Lightweight | 18.6 KB gzipped all-in-one, 19 KB budget enforced by the build | [Performance](#performance) |
+| Tested | `npm test`: 51 unit tests + 41 browser tests | [Scripts](#scripts) |
+| Live demo | <https://litha-coffee-loader-three.vercel.app> | [Demo page](#demo-page) |
 
 ---
 
 ## Install
 
 ```bash
-npm i @zeroentropy/litha-coffee-loader
+npm install @aminetoubella/litha-coffee-loader
 ```
 
 Or with a plain `<script>` tag (exposes `window.LithaCoffeeLoader`):
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@zeroentropy/litha-coffee-loader/dist/litha-coffee-loader.iife.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@aminetoubella/litha-coffee-loader/dist/litha-coffee-loader.iife.js"></script>
 ```
 
 ## Quick start (vanilla JS)
 
 ```js
-import { createCoffeeLoader } from "@zeroentropy/litha-coffee-loader";
+import { createCoffeeLoader } from "@aminetoubella/litha-coffee-loader";
 
 const loader = createCoffeeLoader({ drink: "espresso", locale: "fr" });
 
@@ -62,12 +83,15 @@ upload.onprogress = (e) => loader.setProgress((e.loaded / e.total) * 100); // re
 
 // Or let it follow a promise
 const data = await loader.track(fetch("/api/data").then((r) => r.json()));
+
+// Abort: close at once, without the ready state
+loader.stop();
 ```
 
 ### CDN
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@zeroentropy/litha-coffee-loader/dist/litha-coffee-loader.iife.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@aminetoubella/litha-coffee-loader/dist/litha-coffee-loader.iife.js"></script>
 <script>
   const loader = LithaCoffeeLoader.createCoffeeLoader({ drink: "cappuccino" });
   loader.start();
@@ -80,8 +104,8 @@ const data = await loader.track(fetch("/api/data").then((r) => r.json()));
 A framework-neutral custom element. Register it once:
 
 ```js
-import "@zeroentropy/litha-coffee-loader/element/define"; // registers <litha-coffee-loader>
-// or: import { defineCoffeeLoaderElement } from "@zeroentropy/litha-coffee-loader/element";
+import "@aminetoubella/litha-coffee-loader/element/define"; // registers <litha-coffee-loader>
+// or: import { defineCoffeeLoaderElement } from "@aminetoubella/litha-coffee-loader/element";
 //     defineCoffeeLoaderElement("my-coffee-loader");
 ```
 
@@ -104,7 +128,7 @@ Events (bubbling): `litha-open`, `litha-ready`, `litha-close`, `litha-progress` 
 
 ```html
 <litha-coffee-loader id="coffee" drink="lungo" tone="fun"></litha-coffee-loader>
-<script src="https://cdn.jsdelivr.net/npm/@zeroentropy/litha-coffee-loader/dist/litha-coffee-loader.iife.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@aminetoubella/litha-coffee-loader/dist/litha-coffee-loader.iife.js"></script>
 <script>
   const coffee = document.getElementById("coffee");
   coffee.track(fetch("/api/data"));            // or: coffee.open = true; coffee.progress = 42;
@@ -126,7 +150,7 @@ export default {
 ```vue
 <script setup>
 import { ref } from "vue";
-import "@zeroentropy/litha-coffee-loader/element/define";
+import "@aminetoubella/litha-coffee-loader/element/define";
 
 const loading = ref(false);
 const pct = ref(null); // null = indeterminate
@@ -156,7 +180,7 @@ async function upload(file) {
 ```ts
 // app.component.ts
 import { Component, CUSTOM_ELEMENTS_SCHEMA, signal } from "@angular/core";
-import "@zeroentropy/litha-coffee-loader/element/define";
+import "@aminetoubella/litha-coffee-loader/element/define";
 
 @Component({
   selector: "app-root",
@@ -190,7 +214,7 @@ Prefer a service? Use the core directly:
 
 ```ts
 import { Injectable } from "@angular/core";
-import { createCoffeeLoader } from "@zeroentropy/litha-coffee-loader";
+import { createCoffeeLoader } from "@aminetoubella/litha-coffee-loader";
 
 @Injectable({ providedIn: "root" })
 export class CoffeeLoaderService {
@@ -204,7 +228,7 @@ export class CoffeeLoaderService {
 React is an **optional** peer dependency; the core never imports it.
 
 ```jsx
-import { LithaCoffeeLoader } from "@zeroentropy/litha-coffee-loader/react";
+import { LithaCoffeeLoader } from "@aminetoubella/litha-coffee-loader/react";
 
 <LithaCoffeeLoader
   isOpen={loading}
@@ -218,7 +242,7 @@ import { LithaCoffeeLoader } from "@zeroentropy/litha-coffee-loader/react";
 Imperative use:
 
 ```jsx
-import { useCoffeeLoader } from "@zeroentropy/litha-coffee-loader/react";
+import { useCoffeeLoader } from "@aminetoubella/litha-coffee-loader/react";
 
 const loader = useCoffeeLoader({ drink: "espresso" });
 <button onClick={() => loader.current?.track(save())}>Save</button>;
@@ -311,9 +335,9 @@ Set on `.lcl-overlay` (or via `colors` / `className`): `--lcl-accent`, `--lcl-ma
 
 | Build | gzip |
 | --- | --- |
-| ESM core (`import … from "@zeroentropy/litha-coffee-loader"`) | 17.6 KB |
-| ESM core + custom element | 18.6 KB |
-| IIFE `<script>` (core + element, auto-registered) | 19.0 KB |
+| ESM core (`import … from "@aminetoubella/litha-coffee-loader"`) | 17.2 KB |
+| ESM core + custom element | 18.2 KB |
+| IIFE `<script>` (core + element, auto-registered) | 18.6 KB |
 | React wrapper on top of the core | +0.6 KB |
 
 ## Browser support
@@ -374,20 +398,27 @@ npm publish          # runs npm test first (prepublishOnly)
 
 ## Demo page
 
+- Live: <https://litha-coffee-loader-three.vercel.app> (Vercel).
 - Local: `npm run build`, then serve the repo root (e.g. `npx serve .`) and open `/demo/`.
 - Online: `npm run build:demo` produces `demo-dist/index.html` with the library inlined. Drop it on GitHub Pages, Netlify or any static host.
+- Vercel: `vercel.json` already sets Build Command `npm run build:demo` and Output Directory `demo-dist`, so importing the repository is enough. Do not publish `demo/` or the repository root as is: `demo/index.html` loads `../dist/litha-coffee-loader.iife.js`, and `dist/` is not committed, so it returns 404.
 
 ## Publishing checklist
 
-1. The scope `@zeroentropy` must exist on npm (create the organisation, or change `name` to your own scope).
-2. Add `repository`, `bugs` and `homepage` to `package.json` once the public GitHub repository exists.
+The package is published as [`@aminetoubella/litha-coffee-loader`](https://www.npmjs.com/package/@aminetoubella/litha-coffee-loader). To release a new version:
+
+1. Two-factor authentication must be enabled on the npm account: npm refuses to publish without it.
+2. `npm run test:setup` once, so the browser tests can run (publishing runs the full test suite first).
 3. `npm login`
-4. `npm publish` (runs the full test suite first; public access is set in `publishConfig`).
-5. Check with `npm view @zeroentropy/litha-coffee-loader version`, then remove the "not yet published" note above.
+4. `npm version patch` (or `minor` / `major`): a version number can only be published once.
+5. `npm publish` (public access is set in `publishConfig`; npm asks for the 2FA code once the tests have passed).
+6. Check with `npm view @aminetoubella/litha-coffee-loader version`.
+
+Set `repository`, `bugs` and `homepage` in `package.json` to [github.com/24142-cloud/litha-coffee-loader](https://github.com/24142-cloud/litha-coffee-loader) so the npm page links back to the source.
 
 ## Continuous integration and live demo
 
-`.github/workflows/ci.yml` builds and runs every test on each push and pull request. `.github/workflows/pages.yml` builds `demo-dist/index.html` and deploys it to GitHub Pages: in the repository, enable *Settings → Pages → Source: GitHub Actions*, then push to `main`. The submission checklist and the 60-second video script are in [SUBMISSION.md](SUBMISSION.md).
+The live demo runs on Vercel at <https://litha-coffee-loader-three.vercel.app>, built from [GitHub](https://github.com/24142-cloud/litha-coffee-loader) with `vercel.json` (`npm run build:demo` → `demo-dist`). `.github/workflows/ci.yml` builds and runs every test on each push and pull request. As an alternative host, `.github/workflows/pages.yml` builds `demo-dist/index.html` and deploys it to GitHub Pages: in the repository, enable *Settings → Pages → Source: GitHub Actions*, then push to `main`. The submission checklist and the 60-second video script are in [SUBMISSION.md](SUBMISSION.md).
 
 ## Sources
 
